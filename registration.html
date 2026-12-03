@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff, #f5e8ff, #dbeafe);
+            color: #27304a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            margin: 0;
+        }
+
+
+
+        .form-card {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 38px;
+            border-radius: 24px;
+            box-shadow: 0 15px 45px rgba(76, 81, 150, 0.15);
+        }
+
+        h1 {
+            color: #5546a8;
+            font-size: 29px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #858ba3;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+
+
+        label {
+            display: block;
+            font-weight: bold;
+            font-size: 14px;
+            margin: 18px 0 8px;
+            color: #424b68;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1.5px solid #e0e3f0;
+            border-radius: 11px;
+            font-size: 14px;
+            outline: none;
+            background: #fafaff;
+            transition: 0.3s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #8171e8;
+            box-shadow: 0 0 0 3px rgba(129, 113, 232, 0.12);
+        }
+
+
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 28px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #7665df, #9b70e8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(118, 101, 223, 0.3);
+        }
+
+
+
+        #feedback {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            line-height: 1.8;
+            text-align: left;
+            background: #f5f5fc;
+            color: #777b91;
+        }
+
+        .success {
+            background: #e8f9ef;
+            color: #187344;
+            border: 1px solid #a7e6c0;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #b42335;
+            border: 1px solid #ffc4ca;
+        }
+
+
+
+        @media (max-width: 500px) {
+            .form-card {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <div class="form-card">
+
+        <h1>Event Registration</h1>
+
+        <p class="subtitle">
+            Join our exciting school events!
+            Complete the form below to generate your event pass.
+        </p>
+
+        <form id="eventForm">
+
+            <label for="studentName">Student Name</label>
+            <input type="text" id="studentName" required minlength="3" placeholder="Enter your name">
+
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required placeholder="Enter your email">
+
+
+            <label for="age">Age</label>
+            <input type="number" id="age" required min="8" max="18" placeholder="Enter your age">
+
+
+            <label for="eventName">Choose Your Event</label>
+            <select id="eventName" required>
+
+                <option id="values">Select an event</option>
+                <option>Science Competition</option>
+                <option>Coding Battle</option>
+                <option>Experiements</option>
+                <option>Dance Class</option>
+
+            </select>
+
+            <button type="button" onclick="registerEvent()">
+                Register Now →
+            </button>
+
+        </form>
+        <div id="feedback">
+            Waiting for registration...
+        </div>
+    </div>
+
+
+
+    <script>
+
+        function registerEvent() {
+
+            let form = document.getElementById("eventForm");
+            let feedback = document.getElementById("feedback");
+
+            try {
+
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    throw undefined;
+                }
+                let studentName = document.getElementById("studentName").value;
+                let email = document.getElementById("email").value;
+                let age = document.getElementById("age").value;
+                let eventName = document.getElementById("eventName").value;
+
+                // 3. Additional Validation
+
+                if (studentName.length < 3) {
+                    "Name must have at least 3 characters.";
+                }
+
+                if (age < 8 || age > 18) {
+                    "Age must be between 8 and 18.";
+                }
+
+                if (eventName === "") {
+                    "Please select an event.";
+                }
+
+                feedback.className = "";
+                feedback.innerHTML = "Checking your registration details...";
+
+
+                setTimeout(function () {
+
+                    let passNumber = Math.floor(Math.random() * 9000) + 1000;
+
+                    feedback.className = "success";
+
+                    feedback.innerHTML =
+                        "<strong>Registration Successful!</strong><br>" +
+                        "Student Name: " + studentName + "<br>" +
+                        "Email: " + email + "<br>" +
+                        "Age: " + age + "<br>" +
+                        "Event: " + eventName + "<br>" +
+                        "<strong>Your Event Pass: EVT-" + passNumber + "</strong>";
+
+                }, 2000);
+
+            }
+
+
+            catch (error) {
+
+                feedback.className = "error";
+
+                if (error !== undefined) {
+                    feedback.innerHTML = "Registration failed: " + error;
+                } else {
+                    feedback.innerHTML = "Please complete all required fields correctly.";
+                }
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
